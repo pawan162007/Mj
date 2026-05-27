@@ -1,0 +1,54 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+db/*
+!db/.gitkeep
+
+tools/debug_tool
+tools/debug_tool/*
+
+data/context.json
+
+debug_runner.py
+
+app/world_model.py
+app/pipeline.py
+
+pretrained_models/*
+
+notes.txt
+
+# Secrets
+.env
+server-node/.env
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs
+*.log
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock

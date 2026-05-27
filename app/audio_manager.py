@@ -1,0 +1,104 @@
+"""
+Description: This script is responsible for audio playback.
+"""
+
+import threading
+import io
+
+import wave
+from typing import Optional
+
+try:
+    from pydub import AudioSegment  # type: ignore
+    from pydub.playback import _play_with_simpleaudio  # type: ignore
+except ImportError:  # Optional dependency
+    AudioSegment = None  # type: ignore
+    _play_with_simpleaudio = None  # type: ignore
+
+class AudioData:
+    def __init__(self) -> None:
+        self._audio_data: Optional["AudioSegment"] = None
+
+    def _store_audio(self, data: list[bytes]) -> None:
+        if AudioSegment is None:
+            raise ImportError(
+                "Audio playback requires optional dependencies. Install `pydub` and a playback backend "
+                "(e.g. `simpleaudio`) or use the text-only LLM features."
+            )
+        data_full = b''.join(data)
+
+        self._audio_data = self._process_audio(data_full)
+
+    def _process_audio(self, data: bytes) -> "AudioSegment":
+        if AudioSegment is None:
+            raise ImportError("`pydub` is not installed.")
+        if data.startswith(b'RIFF'): # Handle wave audio
+            with io.BytesIO(data) as bio:
+                with wave.open(bio, 'rb') as wave_file:
+                    sample_width = wave_file.getsampwidth()
+                    channels = wave_file.getnchannels()
+                    framerate = wave_file.getframerate()
+                        
+                    audio_data = wave_file.readframes(wave_file.getnframes())
+                        
+            return AudioSegment(
+                data=audio_data,
+                sample_width=sample_width,
+                frame_rate=framerate,
+                channels=channels
+            )
+        else: # Handle mp3 audio
+            return AudioSegment.from_file(
+                io.BytesIO(data),
+                format='mp3'
+            )
+        
+class AudioPlayer:
+    def __init__(self) -> None:
+        """
+        The audio player. Playback can be interrupted.
+        """
+        self._current_playback = None
+        self._stop_event = threading.Event()
+
+    def play_audio(self, audio_data: AudioData) -> None:
+        if _play_with_simpleaudio is None:
+            raise ImportError(
+                "Audio playback backend not available. Install `pydub` and `simpleaudio`, "
+                "or skip calling `play_audio()`."
+            )
+        self._current_playback = 0 # Make sure is_playing() is true
+        self._player_thread = threading.Thread(target=self._player, daemon=True, args=(audio_data, ))
+        self._player_thread.start()
+
+    def _player(self, audio_data: AudioData) -> None:
+        """
+        Plays the audio data
+        """
+        self._current_playback = _play_with_simpleaudio(audio_data._audio_data)
+                
+        # Wait for playback to finish or stop event
+        while self._current_playback.is_playing() and not self._stop_event.is_set():
+            threading.Event().wait(0.1)
+                    
+        # Stop playback if still playing
+        if self._current_playback.is_playing():
+            self._current_playback.stop()
+                
+        self._current_playback = None
+
+    def stop(self) -> None:
+        """
+        Interrupt the current playback.
+        """
+        if self._player_thread:
+            self._stop_event.set()
+            if self._current_playback:
+                self._current_playback.stop()
+
+            self._player_thread.join()
+            self._player_thread = None
+            self._current_playback = None
+
+    def is_playing(self) -> bool:
+        return self._current_playback is not None

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Effects -->
+        <div class="background-grid"></div>
+        <div class="particle-field"></div>
+        
+        <!-- Main Interface -->
+        <div class="main-interface">
+            <!-- Left Panel -->
+            <div class="side-panel left-panel">
+                <div class="panel-header">
+                    <h3>System Status</h3>
+                </div>
+                <div class="status-indicators">
+                    <div class="status-item">
+                        <span class="status-label">Microphone</span>
+                        <div class="status-dot" id="mic-status"></div>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">AI Brain</span>
+                        <div class="status-dot" id="ai-status"></div>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Network</span>
+                        <div class="status-dot" id="network-status"></div>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h4>Current Time</h4>
+                    <div class="time-display" id="current-time">00:00:00</div>
+                </div>
+                
+                <div class="panel-section">
+                    <h4>Assistant State</h4>
+                    <div class="state-display" id="assistant-state">Idle</div>
+                </div>
+            </div>
+            
+            <!-- Center Area -->
+            <div class="center-area">
+                <!-- AI Avatar -->
+                <div class="avatar-container">
+                    <div class="ai-avatar" id="ai-avatar">
+                        <div class="avatar-face">
+                            <div class="avatar-eyes">
+                                <div class="eye left-eye"></div>
+                                <div class="eye right-eye"></div>
+                            </div>
+                            <div class="avatar-mouth"></div>
+                        </div>
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-pulse"></div>
+                    </div>
+                </div>
+                
+                <!-- Voice Waveform -->
+                <div class="voice-waveform" id="voice-waveform">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+                
+                <!-- Transcript Display -->
+                <div class="transcript-container">
+                    <div class="transcript-label">Live Transcript</div>
+                    <div class="transcript-text" id="transcript-text">Say something...</div>
+                    <input type="text" id="text-input" class="text-input" placeholder="Or type your message here..." style="display: none;">
+                </div>
+                
+                <!-- Control Buttons -->
+                <div class="control-buttons">
+                    <button class="control-btn voice-btn" id="voice-btn">
+                        <div class="btn-icon">🎤</div>
+                        <span class="btn-text">Start Listening</span>
+                    </button>
+                    <button class="control-btn text-btn" id="text-btn">
+                        <div class="btn-icon">⌨️</div>
+                        <span class="btn-text">Type Message</span>
+                    </button>
+                    <button class="control-btn mute-btn" id="mute-btn">
+                        <div class="btn-icon">🔇</div>
+                        <span class="btn-text">Mute</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Right Panel -->
+            <div class="side-panel right-panel">
+                <div class="panel-header">
+                    <h3>AI Chat Interface</h3>
+                    <div class="panel-tabs">
+                        <button class="tab-btn active" data-tab="chat">Chat</button>
+                        <button class="tab-btn" data-tab="history">History</button>
+                        <button class="tab-btn" data-tab="help">Help</button>
+                    </div>
+                </div>
+                
+                <!-- Chat Tab -->
+                <div class="tab-content active" id="chat-tab">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="chat-message ai-message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <div class="message-text">Hello! I'm your AI assistant. How can I help you today?</div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chat-input" class="chat-input" placeholder="Type your message here...">
+                        <button class="send-btn" id="send-btn">➤</button>
+                    </div>
+                </div>
+                
+                <!-- History Tab -->
+                <div class="tab-content" id="history-tab">
+                    <div class="conversation-history" id="conversation-history">
+                        <div class="history-item system-message">
+                            <div class="history-time">System</div>
+                            <div class="history-content">AI Assistant initialized and ready</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Help Tab -->
+                <div class="tab-content" id="help-tab">
+                    <div class="help-content">
+                        <div class="help-section">
+                            <h4>🎤 Voice Commands</h4>
+                            <ul>
+                                <li>"Open YouTube" - Opens YouTube</li>
+                                <li>"Search for cats" - Google search</li>
+                                <li>"Play music" - YouTube search</li>
+                                <li>"What's the weather?" - Weather info</li>
+                                <li>"What time is it?" - Current time</li>
+                            </ul>
+                        </div>
+                        <div class="help-section">
+                            <h4>⌨️ Text Commands</h4>
+                            <ul>
+                                <li>Type any question or command</li>
+                                <li>Press Enter to send</li>
+                                <li>Use natural language</li>
+                            </ul>
+                        </div>
+                        <div class="help-section">
+                            <h4>🔧 Troubleshooting</h4>
+                            <ul>
+                                <li>Microphone not working? Check browser permissions</li>
+                                <li>No speech detected? Speak clearly and closer</li>
+                                <li>Server error? Refresh the page</li>
+                                <li>API issues? Check OpenAI quota</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Error Modal -->
+        <div class="modal-overlay" id="error-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Error</h3>
+                    <button class="modal-close" id="modal-close">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="error-message" id="error-message"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loading-overlay">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Initializing AI Assistant...</div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

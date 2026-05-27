@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 900px at 50% 35%, rgba(176, 124, 255, 0.14), transparent 56%),
+      radial-gradient(1100px 820px at 50% 75%, rgba(92, 225, 255, 0.12), transparent 58%),
+      radial-gradient(900px 700px at 10% 20%, rgba(255, 79, 216, 0.10), transparent 55%),
+      linear-gradient(180deg, #050610 0%, #07091a 30%, #050610 100%);
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, 'Noto Sans';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-glass border border-white/10 shadow-glass;
+  }
+
+  .neon-border {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+      0 0 0 1px rgba(92, 225, 255, 0.14),
+      0 0 38px rgba(92, 225, 255, 0.12);
+  }
+
+  .grid-scan {
+    background-image:
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(55% 55% at 50% 40%, rgba(0, 0, 0, 0.95), transparent 70%);
+    opacity: 0.55;
+  }
+
+  .holo-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+}
